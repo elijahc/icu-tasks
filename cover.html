@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ICU Tasks Cover Sheet</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="cover-body">
+    <main class="cover-shell" id="coverSheet">
+      <header class="cover-header">
+        <div>
+          <p class="cover-kicker">ICU Tasks</p>
+          <h1>Cover Sheet</h1>
+        </div>
+        <div class="cover-meta" aria-label="Cover sheet summary">
+          <span><strong id="coverRowCount">0</strong> patients</span>
+          <span id="coverUpdatedClock">--</span>
+          <a href="/" class="cover-back">Task Board</a>
+        </div>
+      </header>
+
+      <section class="cover-table-wrap" aria-label="Patient cover sheet">
+        <table class="cover-table">
+          <thead>
+            <tr>
+              <th scope="col">Room</th>
+              <th scope="col">Patient</th>
+              <th scope="col">Acuity</th>
+              <th scope="col">Open</th>
+              <th scope="col">Next Due</th>
+              <th scope="col">Task</th>
+              <th scope="col">Timers</th>
+            </tr>
+          </thead>
+          <tbody id="coverPatientRows"></tbody>
+        </table>
+        <div class="cover-empty hidden" id="coverEmpty">No patients on the census.</div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

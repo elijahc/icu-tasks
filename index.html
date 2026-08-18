@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ICU Tasks</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell" id="mainApp">
+      <aside class="sidebar">
+        <header class="brand">
+          <div>
+            <h1>ICU Tasks</h1>
+            <p>Local census and shift checklist</p>
+          </div>
+          <div class="brand-actions">
+            <a class="icon-link" href="/cover" title="Open cover sheet" aria-label="Open cover sheet">▦</a>
+            <a class="icon-link" href="/json" title="Open JSON mode" aria-label="Open JSON mode">{ }</a>
+            <button class="icon-button" id="exportButton" type="button" title="Export backup" aria-label="Export backup">⇩</button>
+          </div>
+        </header>
+
+        <section class="quick-add" aria-label="Add patient">
+          <input id="patientLabelInput" type="text" autocomplete="off" placeholder="Patient label">
+          <input id="roomInput" type="text" autocomplete="off" placeholder="Room">
+          <select id="acuityInput" aria-label="Acuity">
+            <option value="Watcher">Watcher</option>
+            <option value="Stable">Stable</option>
+            <option value="Critical">Critical</option>
+          </select>
+          <button id="addPatientButton" type="button">Add Patient</button>
+        </section>
+
+        <div class="search-wrap">
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Search patients or tasks">
+        </div>
+
+        <nav class="patient-list" id="patientList" aria-label="Patients"></nav>
+
+        <section class="privacy-note">
+          <strong>Local only.</strong>
+          <span>Data stays in this browser. Use non-identifying labels on shared devices.</span>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar" aria-label="Shift summary">
+          <div class="summary-tile">
+            <span class="summary-label">Patients</span>
+            <strong id="patientCount">0</strong>
+          </div>
+          <div class="summary-tile">
+            <span class="summary-label">Open Tasks</span>
+            <strong id="openTaskCount">0</strong>
+          </div>
+          <div class="summary-tile">
+            <span class="summary-label">Due Soon</span>
+            <strong id="dueSoonCount">0</strong>
+          </div>
+          <div class="summary-tile">
+            <span class="summary-label">High Priority</span>
+            <strong id="highPriorityCount">0</strong>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel patient-panel" aria-label="Selected patient">
+            <div class="empty-state" id="emptyState">
+              <h2>No patient selected</h2>
+              <p>Add a patient or pick one from the census to start tracking tasks.</p>
+            </div>
+
+            <div class="patient-detail hidden" id="patientDetail">
+              <header class="patient-header">
+                <div>
+                  <div class="patient-kicker" id="selectedRoom">Room</div>
+                  <h2 id="selectedLabel">Patient</h2>
+                  <div class="patient-chip-row" id="selectedPatientChips" aria-label="Selected patient tags"></div>
+                </div>
+                <div class="header-actions">
+                  <button class="danger-button" id="removePatientButton" type="button">Remove</button>
+                </div>
+              </header>
+
+              <section class="patient-meta-form" aria-label="Patient metadata">
+                <label>
+                  <span>Name</span>
+                  <input id="selectedLabelInput" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span>Room</span>
+                  <input id="selectedRoomInput" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span>Acuity</span>
+                  <select id="selectedAcuity" aria-label="Selected patient acuity">
+                    <option value="Stable">Stable</option>
+                    <option value="Watcher">Watcher</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                </label>
+                <label>
+                  <span>IO Goal</span>
+                  <input id="selectedIoGoalInput" type="text" autocomplete="off" placeholder="Net negative 1L">
+                </label>
+                <div class="patient-tag-editor" id="selectedTagPicker" aria-label="Special tags"></div>
+              </section>
+
+              <form class="task-form" id="taskForm">
+                <input id="taskTextInput" type="text" autocomplete="off" placeholder="Add todo, task, follow-up, or signout item">
+                <select id="taskCategoryInput" aria-label="Task category">
+                  <option value="General">General</option>
+                  <option value="Rounds">Rounds</option>
+                  <option value="Meds">Meds</option>
+                  <option value="Labs">Labs</option>
+                  <option value="Imaging">Imaging</option>
+                  <option value="Consult">Consult</option>
+                  <option value="Family">Family</option>
+                  <option value="Disposition">Disposition</option>
+                </select>
+                <select id="taskPriorityInput" aria-label="Task priority">
+                  <option value="Normal">Normal</option>
+                  <option value="High">High</option>
+                  <option value="Low">Low</option>
+                </select>
+                <input id="taskDueInput" type="datetime-local" aria-label="Due date">
+                <button type="submit">Add Task</button>
+              </form>
+
+              <div class="task-toolbar">
+                <div class="segmented" role="tablist" aria-label="Task filter">
+                  <button class="active" data-filter="open" type="button">Open</button>
+                  <button data-filter="all" type="button">All</button>
+                  <button data-filter="done" type="button">Done</button>
+                </div>
+                <button id="clearDoneButton" type="button">Clear Done</button>
+              </div>
+
+              <div class="task-list" id="taskList" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section class="panel dashboard-panel" aria-label="All open tasks">
+            <header class="panel-header">
+              <div>
+                <h2>All Open Tasks</h2>
+                <p>Sorted by priority and due time</p>
+              </div>
+              <label class="file-button" for="importInput">Import</label>
+              <input class="file-input" id="importInput" type="file" accept="application/json">
+            </header>
+            <div class="all-task-list" id="allTaskList"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ICU Tasks JSON Mode</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="json-body">
+    <main class="json-shell" id="jsonMode">
+      <aside class="json-room-rail">
+        <header class="json-rail-header">
+          <div>
+            <p class="json-kicker">ICU Tasks</p>
+            <h1>JSON</h1>
+          </div>
+          <a class="json-board-link" href="/" title="Task board" aria-label="Task board">⌂</a>
+        </header>
+        <nav class="json-room-tabs" id="jsonRoomTabs" aria-label="Patient rooms"></nav>
+      </aside>
+
+      <section class="json-workspace" aria-label="Selected room dashboard">
+        <header class="json-header">
+          <div>
+            <h2 id="jsonPatientName">--</h2>
+            <div class="json-room-line" id="jsonRoomLine">Room --</div>
+            <p class="json-header-summary" id="jsonSummaryText"></p>
+            <div class="json-chip-row" id="jsonPatientChips" aria-label="Patient tags"></div>
+          </div>
+          <div class="json-actions">
+            <span class="json-status" id="jsonStatus" role="status">Loading</span>
+            <button id="jsonSaveButton" type="button">Save</button>
+          </div>
+        </header>
+
+        <section class="json-dashboard-grid">
+          <section class="json-panel json-io-panel" aria-label="IO goal">
+            <div class="json-panel-header">
+              <h3>IO Goal</h3>
+            </div>
+            <strong id="jsonIoGoalValue">--</strong>
+            <div class="json-io-graph" id="jsonIoGraph" aria-label="Two-hour IO progress graph"></div>
+          </section>
+
+          <section class="json-panel json-tasks-panel" aria-label="Tasks">
+            <div class="json-panel-header">
+              <h3>Tasks</h3>
+            </div>
+            <div class="json-list" id="jsonTaskList"></div>
+          </section>
+        </section>
+      </section>
+
+      <aside class="json-raw-panel collapsed" id="jsonRawPanel" aria-label="Raw JSON editor">
+        <button class="json-raw-toggle" id="jsonRawToggle" type="button" aria-expanded="false">JSON</button>
+        <div class="json-raw-editor">
+          <div class="json-raw-header">
+            <span id="jsonFileLabel">--</span>
+            <button id="jsonRevertButton" type="button">Revert</button>
+          </div>
+          <textarea id="jsonEditor" spellcheck="false" aria-label="Selected patient JSON"></textarea>
+        </div>
+      </aside>
+    </main>
+
+    <script src="json-mode.js"></script>
+  </body>
+</html>

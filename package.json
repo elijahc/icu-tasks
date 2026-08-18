@@ -1,0 +1,13 @@
+{
+  "name": "icu-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test tests/icu-tasks.spec.js --reporter=line"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}
